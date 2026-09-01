@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoiceShop — Speak to Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="navigate('index.html')">🎙 Voice<em>Shop</em></div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link active">Home</a>
+      <a href="pages/products.html" class="nav-link">Products</a>
+      <a href="pages/admin.html" class="nav-link">Admin</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Hands-Free Shopping</p>
+    <h1 class="hero-title">Shop with<br><em>your voice</em></h1>
+    <p class="hero-sub">Fully accessible e-commerce. No clicks, no typing — speak naturally and we understand.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="startListening()">🎤 Start Speaking</button>
+      <button class="btn-ghost" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Browse →</button>
+    </div>
+    <div class="hero-stats">
+      <div><span class="snum" id="stat-products">48</span><span class="slabel">Products</span></div>
+      <div><span class="snum">6</span><span class="slabel">Categories</span></div>
+      <div><span class="snum">10</span><span class="slabel">Voice Commands</span></div>
+    </div>
+  </div>
+  <div class="hero-orb-wrap">
+    <div class="orb" id="hero-orb">
+      <div class="orb-r r1"></div><div class="orb-r r2"></div><div class="orb-r r3"></div>
+      <div class="orb-core">🎤</div>
+    </div>
+    <div class="hint-cards">
+      <div class="hint">"Show me electronics"</div>
+      <div class="hint">"Black shirts under 500"</div>
+      <div class="hint">"What do you recommend?"</div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats-section" id="categories">
+  <div class="container">
+    <div class="sec-head">
+      <h2>Shop by Category</h2>
+      <p>Or say <em>"Show me [category]"</em></p>
+    </div>
+    <div class="cats-grid" id="cats-grid">
+      <div class="loading-pulse"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE BAR -->
+<div class="vbar" id="vbar">
+  <button class="vbtn" id="vbtn" onclick="toggleListening()">
+    <span id="vbtn-icon">🎤</span>
+    <div class="vwaves" id="vwaves"><s></s><s></s><s></s><s></s><s></s></div>
+  </button>
+  <div class="vinfo">
+    <div class="vstatus" id="vstatus">Listening for your command…</div>
+    <div class="vtxt" id="vtxt"></div>
+  </div>
+  <div class="vresp" id="vresp"></div>
+  <button class="vcmds-btn" id="vcmds-btn" onclick="toggleCmds()">💬</button>
+</div>
+<div class="vcmds" id="vcmds">
+  <button onclick="sim('Show me electronics')">📱 Electronics</button>
+  <button onclick="sim('Show me clothing')">👕 Clothing</button>
+  <button onclick="sim('What do you recommend')">✨ Recommend</button>
+  <button onclick="sim('Open my cart')">🛒 Cart</button>
+  <button onclick="sim('Show me beverages')">🧃 Beverages</button>
+  <button onclick="sim('Go to checkout')">💳 Checkout</button>
+</div>
+
+<!-- CART -->
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-hdr"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-ftr" id="cart-ftr" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span id="cart-total">₹0</span></div>
+    <button class="btn-primary fw" onclick="goCheckout()">Checkout →</button>
+  </div>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/voice.js"></script>
+<script src="assets/js/app.js"></script>
+<script>
+// Load categories from API
+API.getCategories().then(cats => {
+  const grid = document.getElementById('cats-grid');
+  grid.innerHTML = cats.map(c => `
+    <div class="cat-card" onclick="navigate('pages/products.html?cat=${c.slug}')" style="--ca:${c.color}">
+      <div class="cat-bg"></div>
+      <span class="cat-em">${c.emoji}</span>
+      <div class="cat-info">
+        <h3>${c.name}</h3>
+        <p>${c.desc}</p>
+        <span class="cat-cnt">${c.productCount} products</span>
+      </div>
+      <span class="cat-arr">→</span>
+    </div>
+  `).join('');
+}).catch(() => {
+  document.getElementById('cats-grid').innerHTML = '<p style="padding:40px;color:#a89880">Could not load categories. Make sure the server is running on port 3001.</p>';
+});
+
+// Load product count
+API.getProducts().then(ps => {
+  document.getElementById('stat-products').textContent = ps.length + '+';
+});
+</script>
+</body>
+</html>

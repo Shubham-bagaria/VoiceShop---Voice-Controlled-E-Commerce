@@ -1,0 +1,2287 @@
+[
+  {
+    "id": 1,
+    "catSlug": "clothing",
+    "name": "Classic Black Tee",
+    "emoji": "👕",
+    "desc": "100% premium cotton, pre-shrunk, unisex relaxed fit. Double-stitched hems for durability. Ideal for everyday casual wear — pairs well with jeans, joggers or shorts.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "Black",
+        "price": 349,
+        "oprice": 499,
+        "stock": 25
+      },
+      {
+        "size": "M",
+        "color": "Black",
+        "price": 349,
+        "oprice": 499,
+        "stock": 40
+      },
+      {
+        "size": "L",
+        "color": "Black",
+        "price": 349,
+        "oprice": 499,
+        "stock": 35
+      },
+      {
+        "size": "XL",
+        "color": "Black",
+        "price": 349,
+        "oprice": 499,
+        "stock": 20
+      },
+      {
+        "size": "S",
+        "color": "White",
+        "price": 369,
+        "oprice": 499,
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "color": "White",
+        "price": 369,
+        "oprice": 499,
+        "stock": 30
+      },
+      {
+        "size": "L",
+        "color": "White",
+        "price": 369,
+        "oprice": 499,
+        "stock": 25
+      }
+    ],
+    "tags": [
+      "black",
+      "white",
+      "shirt",
+      "tshirt",
+      "casual",
+      "summer",
+      "cotton",
+      "basic"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 2,
+    "catSlug": "clothing",
+    "name": "Blue Denim Jacket",
+    "emoji": "🧥",
+    "desc": "Premium stretch denim with button-front closure, two chest pockets and two side pockets. Slim fit silhouette with a slightly worn vintage wash. Perfect for layering over tees and hoodies.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "Blue",
+        "price": 1299,
+        "oprice": 1899,
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "color": "Blue",
+        "price": 1299,
+        "oprice": 1899,
+        "stock": 18
+      },
+      {
+        "size": "L",
+        "color": "Blue",
+        "price": 1299,
+        "oprice": 1899,
+        "stock": 14
+      },
+      {
+        "size": "M",
+        "color": "Dark Blue",
+        "price": 1399,
+        "oprice": 1999,
+        "stock": 10
+      },
+      {
+        "size": "L",
+        "color": "Dark Blue",
+        "price": 1399,
+        "oprice": 1999,
+        "stock": 8
+      }
+    ],
+    "tags": [
+      "blue",
+      "jacket",
+      "denim",
+      "casual",
+      "outerwear",
+      "vintage"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": 3,
+    "catSlug": "clothing",
+    "name": "White Formal Shirt",
+    "emoji": "👔",
+    "desc": "Wrinkle-free 60% cotton 40% polyester blend. Spread collar, single cuff with mother-of-pearl buttons. Machine washable. Ideal for office, interviews and formal events.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "White",
+        "price": 799,
+        "oprice": 999,
+        "stock": 20
+      },
+      {
+        "size": "M",
+        "color": "White",
+        "price": 799,
+        "oprice": 999,
+        "stock": 35
+      },
+      {
+        "size": "L",
+        "color": "White",
+        "price": 799,
+        "oprice": 999,
+        "stock": 30
+      },
+      {
+        "size": "XL",
+        "color": "White",
+        "price": 799,
+        "oprice": 999,
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "color": "Blue",
+        "price": 849,
+        "oprice": 999,
+        "stock": 12
+      },
+      {
+        "size": "L",
+        "color": "Blue",
+        "price": 849,
+        "oprice": 999,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "white",
+      "blue",
+      "shirt",
+      "formal",
+      "office",
+      "professional"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 4,
+    "catSlug": "clothing",
+    "name": "Red Summer Dress",
+    "emoji": "👗",
+    "desc": "Lightweight 100% viscose fabric with abstract floral print. A-line silhouette with adjustable spaghetti straps and hidden side zip. Breathable and perfect for warm weather outings.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "Red",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 10
+      },
+      {
+        "size": "M",
+        "color": "Red",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 15
+      },
+      {
+        "size": "L",
+        "color": "Red",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 8
+      },
+      {
+        "size": "S",
+        "color": "Coral",
+        "price": 1049,
+        "oprice": 1499,
+        "stock": 8
+      },
+      {
+        "size": "M",
+        "color": "Coral",
+        "price": 1049,
+        "oprice": 1499,
+        "stock": 12
+      }
+    ],
+    "tags": [
+      "red",
+      "coral",
+      "dress",
+      "summer",
+      "women",
+      "floral",
+      "casual"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": 5,
+    "catSlug": "clothing",
+    "name": "Black Joggers",
+    "emoji": "🩱",
+    "desc": "Soft fleece-lined interior with moisture-wicking outer. Elastic waistband with drawstring, deep side pockets and tapered ankle. Versatile for gym, jog or casual outings.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "Black",
+        "price": 649,
+        "oprice": 899,
+        "stock": 20
+      },
+      {
+        "size": "M",
+        "color": "Black",
+        "price": 649,
+        "oprice": 899,
+        "stock": 30
+      },
+      {
+        "size": "L",
+        "color": "Black",
+        "price": 649,
+        "oprice": 899,
+        "stock": 25
+      },
+      {
+        "size": "XL",
+        "color": "Black",
+        "price": 649,
+        "oprice": 899,
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "color": "Grey",
+        "price": 649,
+        "oprice": 899,
+        "stock": 18
+      },
+      {
+        "size": "L",
+        "color": "Grey",
+        "price": 649,
+        "oprice": 899,
+        "stock": 14
+      }
+    ],
+    "tags": [
+      "black",
+      "grey",
+      "joggers",
+      "casual",
+      "sports",
+      "gym",
+      "comfort"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": 6,
+    "catSlug": "clothing",
+    "name": "Striped Polo Shirt",
+    "emoji": "👕",
+    "desc": "Classic piqué cotton polo with a ribbed collar and two-button placket. Fine horizontal stripes in a versatile colour palette. Breathable and comfortable for semi-formal occasions.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "Navy",
+        "price": 549,
+        "oprice": 799,
+        "stock": 15
+      },
+      {
+        "size": "M",
+        "color": "Navy",
+        "price": 549,
+        "oprice": 799,
+        "stock": 22
+      },
+      {
+        "size": "L",
+        "color": "Navy",
+        "price": 549,
+        "oprice": 799,
+        "stock": 18
+      },
+      {
+        "size": "XL",
+        "color": "Navy",
+        "price": 549,
+        "oprice": 799,
+        "stock": 10
+      },
+      {
+        "size": "M",
+        "color": "White",
+        "price": 549,
+        "oprice": 799,
+        "stock": 16
+      },
+      {
+        "size": "M",
+        "color": "Green",
+        "price": 549,
+        "oprice": 799,
+        "stock": 14
+      }
+    ],
+    "tags": [
+      "navy",
+      "white",
+      "green",
+      "polo",
+      "shirt",
+      "casual",
+      "stripes"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": 7,
+    "catSlug": "clothing",
+    "name": "Fleece Hoodie",
+    "emoji": "🧣",
+    "desc": "Heavyweight 300 GSM fleece, brushed on the inside for exceptional warmth. Kangaroo pocket with zipper, ribbed cuffs and hem. Relaxed fit for layering. Ideal for cold mornings and evenings.",
+    "variants": [
+      {
+        "size": "S",
+        "color": "Grey",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "color": "Grey",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 20
+      },
+      {
+        "size": "L",
+        "color": "Grey",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 16
+      },
+      {
+        "size": "XL",
+        "color": "Grey",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 10
+      },
+      {
+        "size": "XXL",
+        "color": "Grey",
+        "price": 949,
+        "oprice": 1299,
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "color": "Black",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 18
+      },
+      {
+        "size": "L",
+        "color": "Black",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 14
+      },
+      {
+        "size": "M",
+        "color": "Navy",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 12
+      }
+    ],
+    "tags": [
+      "grey",
+      "black",
+      "navy",
+      "hoodie",
+      "casual",
+      "winter",
+      "warm",
+      "fleece"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": 8,
+    "catSlug": "clothing",
+    "name": "Cargo Trousers",
+    "emoji": "👖",
+    "desc": "100% cotton ripstop fabric with multiple zippered cargo pockets on thighs and back. Adjustable hem with tab closure. Rugged enough for outdoors, stylish enough for streetwear.",
+    "variants": [
+      {
+        "size": "28",
+        "color": "Khaki",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 10
+      },
+      {
+        "size": "30",
+        "color": "Khaki",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 14
+      },
+      {
+        "size": "32",
+        "color": "Khaki",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 18
+      },
+      {
+        "size": "34",
+        "color": "Khaki",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 12
+      },
+      {
+        "size": "30",
+        "color": "Olive",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 10
+      },
+      {
+        "size": "32",
+        "color": "Olive",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 12
+      },
+      {
+        "size": "32",
+        "color": "Black",
+        "price": 1249,
+        "oprice": 1599,
+        "stock": 8
+      }
+    ],
+    "tags": [
+      "khaki",
+      "olive",
+      "black",
+      "cargo",
+      "pants",
+      "casual",
+      "outdoors"
+    ],
+    "rating": 4
+  },
+  {
+    "id": 9,
+    "catSlug": "electronics",
+    "name": "Wireless Earbuds Pro",
+    "emoji": "🎧",
+    "desc": "Hybrid Active Noise Cancellation with 3 microphones per bud. 10mm dynamic drivers for deep bass. IPX5 water-resistant. 8 hours playtime per charge + 32 hours with case. Wireless charging supported.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Black",
+        "price": 2499,
+        "oprice": 3499,
+        "stock": 20
+      },
+      {
+        "size": "One Size",
+        "color": "White",
+        "price": 2499,
+        "oprice": 3499,
+        "stock": 18
+      }
+    ],
+    "tags": [
+      "earbuds",
+      "wireless",
+      "audio",
+      "music",
+      "anc",
+      "bluetooth",
+      "bass"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": 10,
+    "catSlug": "electronics",
+    "name": "Smart Watch Series X",
+    "emoji": "⌚",
+    "desc": "1.43-inch AMOLED always-on display at 466×466 resolution. Built-in GPS, 100+ workout modes, SpO2, heart rate and stress monitoring. 7-day battery. 5ATM water resistant. Receives calls and notifications.",
+    "variants": [
+      {
+        "size": "44mm",
+        "color": "Black",
+        "price": 4999,
+        "oprice": 7999,
+        "stock": 12
+      },
+      {
+        "size": "44mm",
+        "color": "Silver",
+        "price": 4999,
+        "oprice": 7999,
+        "stock": 10
+      },
+      {
+        "size": "44mm",
+        "color": "Rose Gold",
+        "price": 5499,
+        "oprice": 7999,
+        "stock": 8
+      },
+      {
+        "size": "40mm",
+        "color": "Black",
+        "price": 4599,
+        "oprice": 6999,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "watch",
+      "smart",
+      "fitness",
+      "wearable",
+      "gps",
+      "health",
+      "amoled"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 11,
+    "catSlug": "electronics",
+    "name": "Portable Power Bank",
+    "emoji": "🔋",
+    "desc": "20000mAh lithium polymer cells with 65W USB-C PD fast charging. Simultaneously charges 3 devices: USB-C PD (65W) + USB-A × 2 (18W each). LED display shows exact battery percentage. Airline-carry-on safe.",
+    "variants": [
+      {
+        "size": "20000mAh",
+        "color": "Black",
+        "price": 1499,
+        "oprice": 1999,
+        "stock": 25
+      },
+      {
+        "size": "20000mAh",
+        "color": "Blue",
+        "price": 1499,
+        "oprice": 1999,
+        "stock": 20
+      },
+      {
+        "size": "10000mAh",
+        "color": "Black",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 30
+      }
+    ],
+    "tags": [
+      "powerbank",
+      "battery",
+      "portable",
+      "travel",
+      "charging",
+      "65w",
+      "fast charge"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 12,
+    "catSlug": "electronics",
+    "name": "Bluetooth Speaker",
+    "emoji": "📢",
+    "desc": "360° omnidirectional sound with dual passive radiators for punchy bass. IPX7 fully waterproof — can be submerged 1m for 30 mins. 24-hour playtime, built-in microphone for hands-free calls. Pairs two speakers for stereo.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Black",
+        "price": 1999,
+        "oprice": 2999,
+        "stock": 15
+      },
+      {
+        "size": "One Size",
+        "color": "Red",
+        "price": 1999,
+        "oprice": 2999,
+        "stock": 12
+      },
+      {
+        "size": "One Size",
+        "color": "Green",
+        "price": 1999,
+        "oprice": 2999,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "speaker",
+      "bluetooth",
+      "audio",
+      "music",
+      "waterproof",
+      "bass"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": 13,
+    "catSlug": "electronics",
+    "name": "Wireless Mouse",
+    "emoji": "🖱️",
+    "desc": "2.4GHz nano USB receiver with up to 10m range. Silent click mechanism reduces noise by 90%. 1600 DPI adjustable sensitivity. Ergonomic right-hand design with rubber side grips. 12-month battery life.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Black",
+        "price": 799,
+        "oprice": 1199,
+        "stock": 30
+      },
+      {
+        "size": "One Size",
+        "color": "White",
+        "price": 799,
+        "oprice": 1199,
+        "stock": 25
+      }
+    ],
+    "tags": [
+      "mouse",
+      "wireless",
+      "computer",
+      "office",
+      "ergonomic",
+      "silent"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": 14,
+    "catSlug": "electronics",
+    "name": "USB-C Hub 7-in-1",
+    "emoji": "🔌",
+    "desc": "Aluminium alloy housing with 7 ports: HDMI 4K@60Hz, 2×USB-A 3.0 (5Gbps), 1×USB-C 3.0, SD and microSD card readers, and 100W USB-C PD pass-through charging. Plug and play, no drivers needed.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Silver",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 20
+      },
+      {
+        "size": "One Size",
+        "color": "Grey",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "hub",
+      "usb",
+      "laptop",
+      "accessories",
+      "hdmi",
+      "multiport",
+      "usbc"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 15,
+    "catSlug": "electronics",
+    "name": "Noise Cancelling Headphones",
+    "emoji": "🎵",
+    "desc": "Over-ear design with 40mm dynamic drivers and three-level Active Noise Cancellation. Memory foam ear cushions with protein leather cover. 30-hour battery with 5-min quick charge giving 3 hours. Foldable for travel.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Black",
+        "price": 3999,
+        "oprice": 5999,
+        "stock": 10
+      },
+      {
+        "size": "One Size",
+        "color": "White",
+        "price": 3999,
+        "oprice": 5999,
+        "stock": 8
+      }
+    ],
+    "tags": [
+      "headphones",
+      "anc",
+      "audio",
+      "music",
+      "overear",
+      "premium",
+      "foldable"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": 16,
+    "catSlug": "electronics",
+    "name": "Smart LED Bulb Pack",
+    "emoji": "💡",
+    "desc": "16 million colour RGB + tunable white (2700K–6500K). Works with Alexa, Google Home and Siri Shortcuts. Schedules, scenes and music sync via free app. E27 base, 9W = 60W equivalent. Pack of 2.",
+    "variants": [
+      {
+        "size": "Pack of 2",
+        "color": "White",
+        "price": 699,
+        "oprice": 999,
+        "stock": 25
+      },
+      {
+        "size": "Pack of 4",
+        "color": "White",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "led",
+      "smart",
+      "home",
+      "light",
+      "bulb",
+      "wifi",
+      "alexa",
+      "google"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": 17,
+    "catSlug": "beverages",
+    "name": "Mango Juice Pack",
+    "emoji": "🥭",
+    "desc": "Pressed from Alphonso mangoes at peak ripeness. No added sugar, no preservatives, no artificial colour. Cold-filled to retain natural vitamins and antioxidants. Best served chilled.",
+    "variants": [
+      {
+        "size": "200ml × 6",
+        "color": "",
+        "price": 149,
+        "oprice": 179,
+        "stock": 40
+      },
+      {
+        "size": "500ml",
+        "color": "",
+        "price": 99,
+        "oprice": 129,
+        "stock": 50
+      },
+      {
+        "size": "1L",
+        "color": "",
+        "price": 179,
+        "oprice": 219,
+        "stock": 35
+      }
+    ],
+    "tags": [
+      "juice",
+      "mango",
+      "alphonso",
+      "natural",
+      "drink",
+      "fruit",
+      "no sugar"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 18,
+    "catSlug": "beverages",
+    "name": "Green Tea Premium",
+    "emoji": "🍵",
+    "desc": "Single-estate Darjeeling first flush, harvested in early spring for delicate floral notes. Pyramid bags allow full leaf expansion for richer infusion. Brew at 80°C for 2–3 minutes.",
+    "variants": [
+      {
+        "size": "25 bags",
+        "color": "",
+        "price": 299,
+        "oprice": 399,
+        "stock": 30
+      },
+      {
+        "size": "50 bags",
+        "color": "",
+        "price": 549,
+        "oprice": 699,
+        "stock": 20
+      },
+      {
+        "size": "100 bags",
+        "color": "",
+        "price": 999,
+        "oprice": 1299,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "tea",
+      "green",
+      "darjeeling",
+      "healthy",
+      "antioxidant",
+      "first flush"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": 19,
+    "catSlug": "beverages",
+    "name": "Cold Brew Coffee",
+    "emoji": "☕",
+    "desc": "Slowly steeped for 18 hours using coarsely ground single-origin Ethiopian Yirgacheffe. Notes of blueberry and dark chocolate. No added sugar. Best served over ice or with oat milk.",
+    "variants": [
+      {
+        "size": "300ml",
+        "color": "",
+        "price": 149,
+        "oprice": 199,
+        "stock": 45
+      },
+      {
+        "size": "500ml",
+        "color": "",
+        "price": 249,
+        "oprice": 299,
+        "stock": 35
+      }
+    ],
+    "tags": [
+      "coffee",
+      "cold brew",
+      "caffeinated",
+      "dark roast",
+      "ethiopian",
+      "no sugar"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 20,
+    "catSlug": "beverages",
+    "name": "Sparkling Water",
+    "emoji": "💧",
+    "desc": "Natural carbonation from artesian spring water. Zero calories, zero sugar, zero sodium. Light effervescence ideal for mixing or drinking straight. Recyclable aluminium cans.",
+    "variants": [
+      {
+        "size": "250ml × 6",
+        "color": "",
+        "price": 299,
+        "oprice": 349,
+        "stock": 30
+      },
+      {
+        "size": "250ml × 12",
+        "color": "",
+        "price": 549,
+        "oprice": 649,
+        "stock": 20
+      }
+    ],
+    "tags": [
+      "water",
+      "sparkling",
+      "carbonated",
+      "natural",
+      "hydration",
+      "zero calorie"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": 21,
+    "catSlug": "beverages",
+    "name": "Whey Protein Shake",
+    "emoji": "🥛",
+    "desc": "Whey protein isolate with 28g protein per serving and only 130 calories. Digestive enzyme blend for better absorption. No artificial sweeteners. Chocolate fudge and vanilla cream variants.",
+    "variants": [
+      {
+        "size": "500g",
+        "color": "Chocolate",
+        "price": 799,
+        "oprice": 999,
+        "stock": 25
+      },
+      {
+        "size": "1kg",
+        "color": "Chocolate",
+        "price": 1299,
+        "oprice": 1599,
+        "stock": 20
+      },
+      {
+        "size": "2kg",
+        "color": "Chocolate",
+        "price": 2499,
+        "oprice": 2999,
+        "stock": 10
+      },
+      {
+        "size": "500g",
+        "color": "Vanilla",
+        "price": 799,
+        "oprice": 999,
+        "stock": 20
+      },
+      {
+        "size": "1kg",
+        "color": "Vanilla",
+        "price": 1299,
+        "oprice": 1599,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "protein",
+      "whey",
+      "shake",
+      "fitness",
+      "nutrition",
+      "gym",
+      "isolate"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": 22,
+    "catSlug": "beverages",
+    "name": "Orange Energy Drink",
+    "emoji": "🍊",
+    "desc": "Natural citrus energy with 100mg caffeine from green tea extract. Enriched with Vitamin C, B3, B6 and B12. No artificial colours or flavours. Lightly sparkling. Zero sugar variant available.",
+    "variants": [
+      {
+        "size": "250ml",
+        "color": "Regular",
+        "price": 79,
+        "oprice": 99,
+        "stock": 60
+      },
+      {
+        "size": "500ml",
+        "color": "Regular",
+        "price": 129,
+        "oprice": 149,
+        "stock": 40
+      },
+      {
+        "size": "250ml",
+        "color": "Zero",
+        "price": 79,
+        "oprice": 99,
+        "stock": 40
+      }
+    ],
+    "tags": [
+      "energy",
+      "orange",
+      "vitamin",
+      "caffeine",
+      "citrus",
+      "sparkling"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": 23,
+    "catSlug": "beverages",
+    "name": "Coconut Water Pack",
+    "emoji": "🥥",
+    "desc": "Directly extracted from young green coconuts within 24 hours of harvest. No concentrate, no added sugar, rich in natural electrolytes — potassium, magnesium, calcium. Refrigerate after opening.",
+    "variants": [
+      {
+        "size": "330ml × 4",
+        "color": "",
+        "price": 249,
+        "oprice": 299,
+        "stock": 30
+      },
+      {
+        "size": "1L",
+        "color": "",
+        "price": 149,
+        "oprice": 179,
+        "stock": 40
+      }
+    ],
+    "tags": [
+      "coconut",
+      "water",
+      "natural",
+      "healthy",
+      "electrolytes",
+      "tender"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": 24,
+    "catSlug": "beverages",
+    "name": "Herbal Detox Tea",
+    "emoji": "🌿",
+    "desc": "Handpicked blend of whole tulsi leaves, dried ginger slices, lemon peel and black pepper. Supports digestion, boosts immunity and aids natural detoxification. Caffeine-free. Brew 5–7 minutes.",
+    "variants": [
+      {
+        "size": "20 bags",
+        "color": "",
+        "price": 199,
+        "oprice": 299,
+        "stock": 35
+      },
+      {
+        "size": "40 bags",
+        "color": "",
+        "price": 369,
+        "oprice": 499,
+        "stock": 20
+      }
+    ],
+    "tags": [
+      "herbal",
+      "detox",
+      "tea",
+      "tulsi",
+      "ginger",
+      "ayurvedic",
+      "caffeine free"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 25,
+    "catSlug": "grocery",
+    "name": "Organic Wildflower Honey",
+    "emoji": "🍯",
+    "desc": "Raw, unfiltered and cold-pressed to preserve natural enzymes, pollen and antioxidants. Harvested from apiaries in the foothills of Uttarakhand. Dark amber colour with rich earthy notes. Never heated above 40°C.",
+    "variants": [
+      {
+        "size": "250g",
+        "color": "",
+        "price": 199,
+        "oprice": 249,
+        "stock": 30
+      },
+      {
+        "size": "500g",
+        "color": "",
+        "price": 349,
+        "oprice": 449,
+        "stock": 25
+      },
+      {
+        "size": "1kg",
+        "color": "",
+        "price": 649,
+        "oprice": 799,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "honey",
+      "organic",
+      "raw",
+      "wildflower",
+      "cold pressed",
+      "natural"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": 26,
+    "catSlug": "grocery",
+    "name": "Basmati Rice Premium",
+    "emoji": "🍚",
+    "desc": "Extra-long aged basmati, matured for 2 years for enhanced aroma and non-sticky texture. Each grain elongates to over 8mm when cooked. Free from pesticide residue. Harvested from Pusa 1121 variety.",
+    "variants": [
+      {
+        "size": "1kg",
+        "color": "",
+        "price": 189,
+        "oprice": 249,
+        "stock": 40
+      },
+      {
+        "size": "2kg",
+        "color": "",
+        "price": 349,
+        "oprice": 449,
+        "stock": 30
+      },
+      {
+        "size": "5kg",
+        "color": "",
+        "price": 799,
+        "oprice": 999,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "rice",
+      "basmati",
+      "aged",
+      "long grain",
+      "aromatic",
+      "pusa"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 27,
+    "catSlug": "grocery",
+    "name": "Extra Virgin Olive Oil",
+    "emoji": "🫙",
+    "desc": "Cold first-pressed from hand-harvested Arbequina olives in Andalusia, Spain. Acidity below 0.3%. Rich in polyphenols and oleic acid. Deep golden colour with peppery finish. Certificate of origin included.",
+    "variants": [
+      {
+        "size": "250ml",
+        "color": "",
+        "price": 449,
+        "oprice": 549,
+        "stock": 25
+      },
+      {
+        "size": "500ml",
+        "color": "",
+        "price": 799,
+        "oprice": 999,
+        "stock": 20
+      },
+      {
+        "size": "1L",
+        "color": "",
+        "price": 1499,
+        "oprice": 1799,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "olive oil",
+      "extra virgin",
+      "cold pressed",
+      "mediterranean",
+      "healthy fat"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": 28,
+    "catSlug": "grocery",
+    "name": "Protein Granola",
+    "emoji": "🥣",
+    "desc": "Slow-baked rolled oats with almonds, cashews, pumpkin seeds, sunflower seeds and dried cranberries. 12g protein per 60g serving. Sweetened only with raw honey. Gluten-free certified facility.",
+    "variants": [
+      {
+        "size": "200g",
+        "color": "",
+        "price": 199,
+        "oprice": 249,
+        "stock": 30
+      },
+      {
+        "size": "400g",
+        "color": "",
+        "price": 349,
+        "oprice": 449,
+        "stock": 25
+      },
+      {
+        "size": "800g",
+        "color": "",
+        "price": 649,
+        "oprice": 799,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "granola",
+      "oats",
+      "protein",
+      "healthy",
+      "breakfast",
+      "nuts",
+      "honey"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": 29,
+    "catSlug": "grocery",
+    "name": "Dark Chocolate 70%",
+    "emoji": "🍫",
+    "desc": "Single-origin Ecuadorian cacao, 70% cocoa solids. Bean-to-bar small-batch production. Notes of dried fruit and espresso. Vegan, no dairy, no soy lecithin. Individually foil-wrapped for freshness.",
+    "variants": [
+      {
+        "size": "50g",
+        "color": "",
+        "price": 129,
+        "oprice": 159,
+        "stock": 40
+      },
+      {
+        "size": "100g",
+        "color": "",
+        "price": 229,
+        "oprice": 279,
+        "stock": 30
+      },
+      {
+        "size": "200g",
+        "color": "",
+        "price": 429,
+        "oprice": 499,
+        "stock": 20
+      }
+    ],
+    "tags": [
+      "chocolate",
+      "dark",
+      "70%",
+      "vegan",
+      "single origin",
+      "ecuador"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 30,
+    "catSlug": "grocery",
+    "name": "Mixed Nuts & Dry Fruits",
+    "emoji": "🥜",
+    "desc": "Premium mix of California almonds, Cashew W240, Irani pistachios and Afghan raisins. Dry roasted, lightly salted. No added oil. Resealable zip-lock pouch. Rich in Omega-3, magnesium and iron.",
+    "variants": [
+      {
+        "size": "250g",
+        "color": "",
+        "price": 349,
+        "oprice": 449,
+        "stock": 30
+      },
+      {
+        "size": "500g",
+        "color": "",
+        "price": 649,
+        "oprice": 799,
+        "stock": 20
+      },
+      {
+        "size": "1kg",
+        "color": "",
+        "price": 1199,
+        "oprice": 1449,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "nuts",
+      "dry fruits",
+      "almonds",
+      "cashew",
+      "pistachio",
+      "raisins",
+      "healthy"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 31,
+    "catSlug": "grocery",
+    "name": "Multigrain Bread",
+    "emoji": "🍞",
+    "desc": "Whole wheat flour, oats, flaxseeds, sunflower seeds and sesame seeds. No maida. No preservatives. Baked fresh daily and vacuum-sealed for 7-day shelf life. High in dietary fibre — 4g per slice.",
+    "variants": [
+      {
+        "size": "400g (medium)",
+        "color": "",
+        "price": 89,
+        "oprice": 109,
+        "stock": 30
+      },
+      {
+        "size": "600g (large)",
+        "color": "",
+        "price": 129,
+        "oprice": 149,
+        "stock": 20
+      }
+    ],
+    "tags": [
+      "bread",
+      "multigrain",
+      "whole wheat",
+      "no maida",
+      "high fibre",
+      "fresh"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": 32,
+    "catSlug": "grocery",
+    "name": "Pasta Variety Pack",
+    "emoji": "🍝",
+    "desc": "Durum wheat semolina pasta in 4 shapes: penne, fusilli, spaghetti and farfalle — 125g each. Bronze-die extruded for better sauce adherence. No artificial colour or preservative. Cooks in 8 minutes.",
+    "variants": [
+      {
+        "size": "500g (4 shapes)",
+        "color": "",
+        "price": 249,
+        "oprice": 299,
+        "stock": 25
+      },
+      {
+        "size": "1kg (2 shapes)",
+        "color": "",
+        "price": 429,
+        "oprice": 499,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "pasta",
+      "italian",
+      "penne",
+      "fusilli",
+      "spaghetti",
+      "durum",
+      "semolina"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": 33,
+    "catSlug": "footwear",
+    "name": "Running Sneakers",
+    "emoji": "👟",
+    "desc": "Engineered mesh upper for 360° breathability. EVA midsole with air-pocket heel cushioning absorbs impact. Rubber outsole with multi-directional grip. Reflective details for low-light visibility. Weighs only 240g.",
+    "variants": [
+      {
+        "size": "6",
+        "color": "White",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 8
+      },
+      {
+        "size": "7",
+        "color": "White",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 12
+      },
+      {
+        "size": "8",
+        "color": "White",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 15
+      },
+      {
+        "size": "9",
+        "color": "White",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 14
+      },
+      {
+        "size": "10",
+        "color": "White",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 10
+      },
+      {
+        "size": "8",
+        "color": "Black",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 12
+      },
+      {
+        "size": "9",
+        "color": "Black",
+        "price": 2799,
+        "oprice": 3999,
+        "stock": 10
+      },
+      {
+        "size": "8",
+        "color": "Blue",
+        "price": 2999,
+        "oprice": 3999,
+        "stock": 8
+      },
+      {
+        "size": "9",
+        "color": "Blue",
+        "price": 2999,
+        "oprice": 3999,
+        "stock": 8
+      }
+    ],
+    "tags": [
+      "shoes",
+      "sneakers",
+      "running",
+      "sports",
+      "breathable",
+      "cushioned"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": 34,
+    "catSlug": "footwear",
+    "name": "Leather Loafers",
+    "emoji": "👞",
+    "desc": "Full-grain buffalo leather upper with natural grain texture. Cushioned insole with memory foam layer. TPR outsole for grip and flexibility. Goodyear welt construction for durability and easy resoling.",
+    "variants": [
+      {
+        "size": "7",
+        "color": "Brown",
+        "price": 1899,
+        "oprice": 2499,
+        "stock": 8
+      },
+      {
+        "size": "8",
+        "color": "Brown",
+        "price": 1899,
+        "oprice": 2499,
+        "stock": 12
+      },
+      {
+        "size": "9",
+        "color": "Brown",
+        "price": 1899,
+        "oprice": 2499,
+        "stock": 10
+      },
+      {
+        "size": "10",
+        "color": "Brown",
+        "price": 1899,
+        "oprice": 2499,
+        "stock": 8
+      },
+      {
+        "size": "8",
+        "color": "Black",
+        "price": 1949,
+        "oprice": 2499,
+        "stock": 10
+      },
+      {
+        "size": "9",
+        "color": "Black",
+        "price": 1949,
+        "oprice": 2499,
+        "stock": 8
+      }
+    ],
+    "tags": [
+      "shoes",
+      "loafers",
+      "leather",
+      "formal",
+      "buffalo",
+      "goodyear"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 35,
+    "catSlug": "footwear",
+    "name": "Sports Flip Flops",
+    "emoji": "🩴",
+    "desc": "High-density EVA foam base with contoured arch support. Textured anti-slip footbed. Nylon toe-post with fabric cover to prevent chafing. Extremely lightweight at 120g per pair. Waterproof.",
+    "variants": [
+      {
+        "size": "6",
+        "color": "Black",
+        "price": 399,
+        "oprice": 599,
+        "stock": 20
+      },
+      {
+        "size": "7",
+        "color": "Black",
+        "price": 399,
+        "oprice": 599,
+        "stock": 25
+      },
+      {
+        "size": "8",
+        "color": "Black",
+        "price": 399,
+        "oprice": 599,
+        "stock": 22
+      },
+      {
+        "size": "9",
+        "color": "Black",
+        "price": 399,
+        "oprice": 599,
+        "stock": 18
+      },
+      {
+        "size": "7",
+        "color": "Blue",
+        "price": 399,
+        "oprice": 599,
+        "stock": 15
+      },
+      {
+        "size": "8",
+        "color": "Blue",
+        "price": 399,
+        "oprice": 599,
+        "stock": 14
+      },
+      {
+        "size": "7",
+        "color": "Red",
+        "price": 399,
+        "oprice": 599,
+        "stock": 12
+      }
+    ],
+    "tags": [
+      "flipflops",
+      "casual",
+      "beach",
+      "summer",
+      "lightweight",
+      "waterproof"
+    ],
+    "rating": 4.2
+  },
+  {
+    "id": 36,
+    "catSlug": "footwear",
+    "name": "Hiking Boots",
+    "emoji": "🥾",
+    "desc": "Full-grain waterproof leather with Gore-Tex membrane lining. High ankle collar with padded collar foam. Vibram Megagrip rubber outsole rated for all terrain. Removable antimicrobial insole. Lace-lock system.",
+    "variants": [
+      {
+        "size": "7",
+        "color": "Brown",
+        "price": 3499,
+        "oprice": 4999,
+        "stock": 6
+      },
+      {
+        "size": "8",
+        "color": "Brown",
+        "price": 3499,
+        "oprice": 4999,
+        "stock": 8
+      },
+      {
+        "size": "9",
+        "color": "Brown",
+        "price": 3499,
+        "oprice": 4999,
+        "stock": 8
+      },
+      {
+        "size": "10",
+        "color": "Brown",
+        "price": 3499,
+        "oprice": 4999,
+        "stock": 6
+      },
+      {
+        "size": "8",
+        "color": "Khaki",
+        "price": 3699,
+        "oprice": 4999,
+        "stock": 6
+      },
+      {
+        "size": "9",
+        "color": "Khaki",
+        "price": 3699,
+        "oprice": 4999,
+        "stock": 5
+      }
+    ],
+    "tags": [
+      "boots",
+      "hiking",
+      "outdoor",
+      "waterproof",
+      "vibram",
+      "gore-tex"
+    ],
+    "rating": 4.8
+  },
+  {
+    "id": 37,
+    "catSlug": "footwear",
+    "name": "Canvas Sneakers",
+    "emoji": "👟",
+    "desc": "100% cotton canvas upper with natural rubber vulcanised sole. Classic low-top silhouette inspired by 1960s basketball shoes. Cushioned insole with OrthoLite foam layer. Unisex sizing.",
+    "variants": [
+      {
+        "size": "6",
+        "color": "White",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 15
+      },
+      {
+        "size": "7",
+        "color": "White",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 18
+      },
+      {
+        "size": "8",
+        "color": "White",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 20
+      },
+      {
+        "size": "9",
+        "color": "White",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 16
+      },
+      {
+        "size": "8",
+        "color": "Black",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 14
+      },
+      {
+        "size": "9",
+        "color": "Black",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 12
+      },
+      {
+        "size": "7",
+        "color": "Red",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 10
+      },
+      {
+        "size": "8",
+        "color": "Navy",
+        "price": 999,
+        "oprice": 1499,
+        "stock": 10
+      }
+    ],
+    "tags": [
+      "canvas",
+      "sneakers",
+      "casual",
+      "cotton",
+      "classic",
+      "unisex"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": 38,
+    "catSlug": "footwear",
+    "name": "Block Heel Pumps",
+    "emoji": "👠",
+    "desc": "Full-grain nappa leather upper with suede heel cap. Stable 6cm block heel for all-day comfort. Cushioned insole with memory foam padding. Non-slip rubber heel cap. Pointed toe, back zip closure.",
+    "variants": [
+      {
+        "size": "5",
+        "color": "Black",
+        "price": 2299,
+        "oprice": 2999,
+        "stock": 6
+      },
+      {
+        "size": "6",
+        "color": "Black",
+        "price": 2299,
+        "oprice": 2999,
+        "stock": 8
+      },
+      {
+        "size": "7",
+        "color": "Black",
+        "price": 2299,
+        "oprice": 2999,
+        "stock": 8
+      },
+      {
+        "size": "8",
+        "color": "Black",
+        "price": 2299,
+        "oprice": 2999,
+        "stock": 6
+      },
+      {
+        "size": "6",
+        "color": "Nude",
+        "price": 2399,
+        "oprice": 2999,
+        "stock": 6
+      },
+      {
+        "size": "7",
+        "color": "Nude",
+        "price": 2399,
+        "oprice": 2999,
+        "stock": 6
+      }
+    ],
+    "tags": [
+      "heels",
+      "pumps",
+      "formal",
+      "office",
+      "women",
+      "nappa",
+      "block heel"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": 39,
+    "catSlug": "footwear",
+    "name": "Sports Socks 6-Pack",
+    "emoji": "🧦",
+    "desc": "80% combed cotton, 15% nylon, 5% elastane. Reinforced heel and toe zones. Terry cushioning at sole for shock absorption. Anti-blister flat seam at toes. Arch support band. Machine washable.",
+    "variants": [
+      {
+        "size": "Free Size",
+        "color": "White",
+        "price": 299,
+        "oprice": 399,
+        "stock": 40
+      },
+      {
+        "size": "Free Size",
+        "color": "Black",
+        "price": 299,
+        "oprice": 399,
+        "stock": 35
+      },
+      {
+        "size": "Free Size",
+        "color": "Grey",
+        "price": 299,
+        "oprice": 399,
+        "stock": 30
+      }
+    ],
+    "tags": [
+      "socks",
+      "sports",
+      "cotton",
+      "cushioned",
+      "anti-blister",
+      "6-pack"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 40,
+    "catSlug": "footwear",
+    "name": "Memory Foam Mules",
+    "emoji": "🥿",
+    "desc": "Microfibre suede upper with cross-band strap. Premium memory foam insole moulds to the shape of your foot over time. Non-marking rubber outsole. Open toe with wide toe box. Slip-on design.",
+    "variants": [
+      {
+        "size": "5",
+        "color": "Beige",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 8
+      },
+      {
+        "size": "6",
+        "color": "Beige",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 10
+      },
+      {
+        "size": "7",
+        "color": "Beige",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 10
+      },
+      {
+        "size": "8",
+        "color": "Beige",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 8
+      },
+      {
+        "size": "6",
+        "color": "Black",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 8
+      },
+      {
+        "size": "7",
+        "color": "Black",
+        "price": 1299,
+        "oprice": 1799,
+        "stock": 8
+      },
+      {
+        "size": "6",
+        "color": "Blush",
+        "price": 1399,
+        "oprice": 1799,
+        "stock": 6
+      }
+    ],
+    "tags": [
+      "mules",
+      "casual",
+      "memory foam",
+      "comfortable",
+      "slip-on",
+      "suede"
+    ],
+    "rating": 4.1
+  },
+  {
+    "id": 41,
+    "catSlug": "accessories",
+    "name": "Aviator Sunglasses",
+    "emoji": "🕶️",
+    "desc": "Lightweight stainless steel frame with spring hinges for flexible fit. Polarised lenses reduce glare by 99%. UV400 protection blocks 100% of UVA and UVB rays. Includes microfibre pouch and hard case.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Gold",
+        "price": 599,
+        "oprice": 999,
+        "stock": 20
+      },
+      {
+        "size": "One Size",
+        "color": "Silver",
+        "price": 599,
+        "oprice": 999,
+        "stock": 18
+      },
+      {
+        "size": "One Size",
+        "color": "Black",
+        "price": 649,
+        "oprice": 999,
+        "stock": 15
+      }
+    ],
+    "tags": [
+      "sunglasses",
+      "aviator",
+      "polarised",
+      "uv400",
+      "metal frame"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 42,
+    "catSlug": "accessories",
+    "name": "RFID Leather Wallet",
+    "emoji": "👛",
+    "desc": "Bi-fold design in full-grain buffalo leather with natural grain finish. RFID-blocking lining in all card slots prevents electronic pickpocketing. 8 card slots, 2 bill compartments, 1 coin zip pocket. Hand-stitched edges.",
+    "variants": [
+      {
+        "size": "One Size",
+        "color": "Brown",
+        "price": 799,
+        "oprice": 1199,
+        "stock": 20
+      },
+      {
+        "size": "One Size",
+        "color": "Black",
+        "price": 799,
+        "oprice": 1199,
+        "stock": 18
+      },
+      {
+        "size": "One Size",
+        "color": "Tan",
+        "price": 849,
+        "oprice": 1199,
+        "stock": 14
+      }
+    ],
+    "tags": [
+      "wallet",
+      "leather",
+      "rfid",
+      "men",
+      "bi-fold",
+      "buffalo"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 43,
+    "catSlug": "accessories",
+    "name": "Smartwatch Sport Strap",
+    "emoji": "⌚",
+    "desc": "Food-grade liquid silicone, hypoallergenic and sweat-resistant. Stainless steel butterfly clasp with double locking mechanism. Textured pattern for better grip and breathability. Universal 20mm or 22mm lug.",
+    "variants": [
+      {
+        "size": "20mm",
+        "color": "Black",
+        "price": 349,
+        "oprice": 499,
+        "stock": 25
+      },
+      {
+        "size": "20mm",
+        "color": "Blue",
+        "price": 349,
+        "oprice": 499,
+        "stock": 20
+      },
+      {
+        "size": "20mm",
+        "color": "Red",
+        "price": 349,
+        "oprice": 499,
+        "stock": 18
+      },
+      {
+        "size": "20mm",
+        "color": "Pink",
+        "price": 349,
+        "oprice": 499,
+        "stock": 15
+      },
+      {
+        "size": "22mm",
+        "color": "Black",
+        "price": 399,
+        "oprice": 549,
+        "stock": 20
+      },
+      {
+        "size": "22mm",
+        "color": "Blue",
+        "price": 399,
+        "oprice": 549,
+        "stock": 16
+      }
+    ],
+    "tags": [
+      "strap",
+      "smartwatch",
+      "sport",
+      "silicone",
+      "replacement",
+      "universal"
+    ],
+    "rating": 4.3
+  },
+  {
+    "id": 44,
+    "catSlug": "accessories",
+    "name": "Travel Backpack 30L",
+    "emoji": "🎒",
+    "desc": "420D ripstop nylon with DWR water-repellent coating. Dedicated padded laptop compartment fits 15.6\" devices. External USB charging port with internal cable routing. TSA-approved top-loading design. Weight: 750g.",
+    "variants": [
+      {
+        "size": "20L",
+        "color": "Black",
+        "price": 1499,
+        "oprice": 1999,
+        "stock": 12
+      },
+      {
+        "size": "30L",
+        "color": "Black",
+        "price": 1999,
+        "oprice": 2999,
+        "stock": 10
+      },
+      {
+        "size": "30L",
+        "color": "Grey",
+        "price": 1999,
+        "oprice": 2999,
+        "stock": 8
+      },
+      {
+        "size": "30L",
+        "color": "Olive",
+        "price": 2099,
+        "oprice": 2999,
+        "stock": 6
+      }
+    ],
+    "tags": [
+      "backpack",
+      "travel",
+      "laptop",
+      "nylon",
+      "usb",
+      "tsa",
+      "waterproof"
+    ],
+    "rating": 4.7
+  },
+  {
+    "id": 45,
+    "catSlug": "accessories",
+    "name": "Sapphire Quartz Watch",
+    "emoji": "🕰️",
+    "desc": "Swiss Ronda 762 quartz movement. 40mm stainless steel case. Anti-scratch sapphire crystal glass. Genuine leather strap with deployment clasp. 5ATM water resistant. Luminous hands and indices.",
+    "variants": [
+      {
+        "size": "40mm",
+        "color": "Silver",
+        "price": 2999,
+        "oprice": 4499,
+        "stock": 8
+      },
+      {
+        "size": "40mm",
+        "color": "Gold",
+        "price": 3299,
+        "oprice": 4499,
+        "stock": 6
+      },
+      {
+        "size": "40mm",
+        "color": "Rose Gold",
+        "price": 3299,
+        "oprice": 4499,
+        "stock": 5
+      }
+    ],
+    "tags": [
+      "watch",
+      "quartz",
+      "sapphire",
+      "swiss",
+      "formal",
+      "leather strap"
+    ],
+    "rating": 4.6
+  },
+  {
+    "id": 46,
+    "catSlug": "accessories",
+    "name": "Pure Silk Scarf",
+    "emoji": "🧣",
+    "desc": "Hand-rolled edges finished by master artisans in Varanasi. 100% Mulberry silk, 14mm weight for a luxurious drape. Hand-screen printed with traditional motifs. Dimensions: 90×90cm. Dry clean only.",
+    "variants": [
+      {
+        "size": "90×90cm",
+        "color": "Red",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 12
+      },
+      {
+        "size": "90×90cm",
+        "color": "Blue",
+        "price": 899,
+        "oprice": 1299,
+        "stock": 10
+      },
+      {
+        "size": "90×90cm",
+        "color": "Multicolor",
+        "price": 999,
+        "oprice": 1299,
+        "stock": 8
+      },
+      {
+        "size": "60×180cm",
+        "color": "Red",
+        "price": 1199,
+        "oprice": 1599,
+        "stock": 8
+      }
+    ],
+    "tags": [
+      "scarf",
+      "silk",
+      "varanasi",
+      "handmade",
+      "artisan",
+      "luxury",
+      "women"
+    ],
+    "rating": 4.4
+  },
+  {
+    "id": 47,
+    "catSlug": "accessories",
+    "name": "Leather Belt Auto-Lock",
+    "emoji": "🪢",
+    "desc": "Top-grain leather strap, 3cm wide, with a ratchet mechanism that offers 30 adjustment positions — no holes needed. Solid zinc alloy buckle with matte finish. Trim-to-fit strap included with cutter guide.",
+    "variants": [
+      {
+        "size": "S  (28-32)",
+        "color": "Black",
+        "price": 599,
+        "oprice": 899,
+        "stock": 15
+      },
+      {
+        "size": "M  (32-36)",
+        "color": "Black",
+        "price": 599,
+        "oprice": 899,
+        "stock": 20
+      },
+      {
+        "size": "L  (36-40)",
+        "color": "Black",
+        "price": 599,
+        "oprice": 899,
+        "stock": 15
+      },
+      {
+        "size": "XL (40-44)",
+        "color": "Black",
+        "price": 599,
+        "oprice": 899,
+        "stock": 10
+      },
+      {
+        "size": "M  (32-36)",
+        "color": "Brown",
+        "price": 599,
+        "oprice": 899,
+        "stock": 16
+      },
+      {
+        "size": "L  (36-40)",
+        "color": "Brown",
+        "price": 599,
+        "oprice": 899,
+        "stock": 12
+      }
+    ],
+    "tags": [
+      "belt",
+      "leather",
+      "auto-lock",
+      "ratchet",
+      "men",
+      "trim-to-fit"
+    ],
+    "rating": 4.5
+  },
+  {
+    "id": 48,
+    "catSlug": "accessories",
+    "name": "Phone Case 3-Pack",
+    "emoji": "📱",
+    "desc": "Dual-layer protection: inner TPU shock-absorbing layer + hard polycarbonate outer shell. Tested to survive 2m drops. Precise cutouts for all ports and buttons. Wireless charging compatible. Pack includes: Clear, Matte Black, Navy.",
+    "variants": [
+      {
+        "size": "iPhone 14",
+        "color": "3-Pack",
+        "price": 299,
+        "oprice": 499,
+        "stock": 20
+      },
+      {
+        "size": "iPhone 15",
+        "color": "3-Pack",
+        "price": 299,
+        "oprice": 499,
+        "stock": 18
+      },
+      {
+        "size": "Samsung S23",
+        "color": "3-Pack",
+        "price": 299,
+        "oprice": 499,
+        "stock": 16
+      },
+      {
+        "size": "Samsung S24",
+        "color": "3-Pack",
+        "price": 299,
+        "oprice": 499,
+        "stock": 14
+      },
+      {
+        "size": "OnePlus 12",
+        "color": "3-Pack",
+        "price": 299,
+        "oprice": 499,
+        "stock": 12
+      }
+    ],
+    "tags": [
+      "phone case",
+      "tpu",
+      "drop protection",
+      "wireless charging",
+      "3-pack"
+    ],
+    "rating": 4.2
+  }
+]

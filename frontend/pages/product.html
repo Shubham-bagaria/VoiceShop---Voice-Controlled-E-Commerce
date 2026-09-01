@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — VoiceShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="navigate('../index.html')">🎙 Voice<em>Shop</em></div>
+    <nav class="nav">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link">Products</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<div id="product-page" style="min-height:60vh">
+  <div class="loading-pulse" style="margin:80px auto"></div>
+</div>
+
+<div class="vbar" id="vbar">
+  <button class="vbtn" id="vbtn" onclick="toggleListening()">
+    <span id="vbtn-icon">🎤</span>
+    <div class="vwaves" id="vwaves"><s></s><s></s><s></s><s></s><s></s></div>
+  </button>
+  <div class="vinfo">
+    <div class="vstatus" id="vstatus">Listening for your command…</div>
+    <div class="vtxt" id="vtxt"></div>
+  </div>
+  <div class="vresp" id="vresp"></div>
+  <button class="vcmds-btn" id="vcmds-btn" onclick="toggleCmds()">💬</button>
+</div>
+<div class="vcmds" id="vcmds">
+  <button onclick="sim('Add this to cart')">➕ Add to cart</button>
+  <button onclick="sim('Open my cart')">🛒 Cart</button>
+  <button onclick="sim('What do you recommend')">✨ Recommend</button>
+  <button onclick="sim('Go to checkout')">💳 Checkout</button>
+  <button onclick="sim('Go back to products')">← Products</button>
+  <button onclick="sim('Go home')">🏠 Home</button>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-hdr"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-ftr" id="cart-ftr" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span id="cart-total">₹0</span></div>
+    <button class="btn-primary fw" onclick="goCheckout()">Checkout →</button>
+  </div>
+</div>
+<div class="notif" id="notif"></div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script src="../assets/js/voice.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+const pid = parseInt(new URLSearchParams(window.location.search).get('id'));
+let product = null;
+let selectedVariant = null;
+let qty = 1;
+
+// ── GROUP VARIANTS ────────────────────────────────────────────────────────────
+function groupVariants(variants) {
+  const sizes  = [...new Set(variants.map(v => v.size).filter(Boolean))];
+  const colors = [...new Set(variants.map(v => v.color).filter(Boolean))];
+  return { sizes, colors };
+}
+
+function getVariant(size, color) {
+  if (!product?.variants) return null;
+  // exact match first
+  let v = product.variants.find(v => v.size === size && v.color === color);
+  if (!v) v = product.variants.find(v => v.size === size);
+  if (!v) v = product.variants.find(v => v.color === color);
+  if (!v) v = product.variants[0];
+  return v;
+}
+
+function selectSize(s) {
+  document.querySelectorAll('.variant-btn[data-type="size"]').forEach(b => b.classList.toggle('active', b.dataset.val === s));
+  const c = selectedVariant?.color || product.variants[0]?.color;
+  selectedVariant = getVariant(s, c);
+  updatePriceDisplay();
+  window._selectedSize = s;
+}
+
+function selectColor(c) {
+  document.querySelectorAll('.color-swatch[data-type="color"]').forEach(b => b.classList.toggle('active', b.dataset.val === c));
+  const s = window._selectedSize || selectedVariant?.size || product.variants[0]?.size;
+  selectedVariant = getVariant(s, c);
+  updatePriceDisplay();
+  document.getElementById('color-label').textContent = c;
+}
+
+function updatePriceDisplay() {
+  if (!selectedVariant) return;
+  document.getElementById('pd-price').textContent = '₹' + selectedVariant.price.toLocaleString();
+  const op = selectedVariant.oprice || 0;
+  const opEl = document.getElementById('pd-oprice');
+  const discEl = document.getElementById('pd-discount');
+  if (op > selectedVariant.price) {
+    opEl.textContent = '₹' + op.toLocaleString();
+    opEl.style.display = '';
+    const disc = Math.round((1 - selectedVariant.price / op) * 100);
+    discEl.textContent = disc + '% off';
+    discEl.style.display = '';
+  } else {
+    opEl.style.display = 'none';
+    discEl.style.display = 'none';
+  }
+  const stock = selectedVariant.stock || 0;
+  const stockEl = document.getElementById('pd-stock');
+  stockEl.textContent = stock > 10 ? '✓ In Stock' : stock > 0 ? `⚠ Only ${stock} left` : '✗ Out of Stock';
+  stockEl.className = 'pd-stock ' + (stock > 10 ? 'green' : stock > 0 ? 'orange' : 'red');
+}
+
+function changeQty(d) {
+  qty = Math.max(1, Math.min(selectedVariant?.stock || 10, qty + d));
+  document.getElementById('qty-val').textContent = qty;
+}
+
+function addCurrentToCart() {
+  if (!product || !selectedVariant) return;
+  addToCart({
+    id: product.id, name: product.name, emoji: product.emoji,
+    price: selectedVariant.price, catSlug: product.catSlug,
+    selectedSize: selectedVariant.size || null,
+    selectedColor: selectedVariant.color || null,
+    qty
+  });
+}
+
+// ── RENDER PAGE ───────────────────────────────────────────────────────────────
+API.getProduct(pid).then(p => {
+  if (!p) { document.getElementById('product-page').innerHTML = '<div style="text-align:center;padding:80px"><h2>Product not found</h2></div>'; return; }
+  product = p;
+  const { sizes, colors } = groupVariants(p.variants || []);
+  selectedVariant = p.variants?.[0] || null;
+  window._selectedSize = selectedVariant?.size;
+
+  const minP = Math.min(...(p.variants||[]).map(v=>v.price));
+  const maxP = Math.max(...(p.variants||[]).map(v=>v.price));
+  const op   = Math.max(...(p.variants||[]).map(v=>v.oprice||0));
+  const disc = op > minP ? Math.round((1-minP/op)*100) : 0;
+
+  document.getElementById('product-page').innerHTML = `
+    <div class="pd-breadcrumb">
+      <button onclick="navigate('../index.html')">Home</button>
+      <span>›</span>
+      <button onclick="navigate('products.html?cat=${p.catSlug}')">${p.catSlug?.charAt(0).toUpperCase()+p.catSlug?.slice(1)}</button>
+      <span>›</span>
+      <span>${p.name}</span>
+    </div>
+
+    <div class="pd-layout">
+      <!-- LEFT IMAGE -->
+      <div class="pd-left">
+        <div class="pd-image-main">
+          ${disc ? `<span class="pd-badge">${disc}% OFF</span>` : ''}
+          <span class="pd-big-emoji">${p.emoji}</span>
+        </div>
+      </div>
+
+      <!-- RIGHT INFO -->
+      <div class="pd-right">
+        <span class="pd-cat-tag">${p.catSlug?.toUpperCase()}</span>
+        <h1 class="pd-name">${p.name}</h1>
+        <div class="pd-stars">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))} <span>${p.rating}</span> <small>(${Math.floor(Math.random()*300+80)} reviews)</small></div>
+
+        <div class="pd-price-wrap">
+          <span class="pd-price" id="pd-price">₹${(selectedVariant?.price||minP).toLocaleString()}</span>
+          <span class="pd-oprice" id="pd-oprice" ${!disc?'style="display:none"':''}>₹${op.toLocaleString()}</span>
+          <span class="pd-disc" id="pd-discount" ${!disc?'style="display:none"':''}>${disc}% off</span>
+        </div>
+
+        <div class="pd-stock green" id="pd-stock">✓ In Stock</div>
+
+        <div class="pd-desc">${p.desc}</div>
+
+        ${sizes.length ? `
+        <div class="pd-opt">
+          <div class="pd-opt-label">Size: <strong id="size-label">${selectedVariant?.size||sizes[0]}</strong></div>
+          <div class="pd-variants">
+            ${sizes.map(s=>`<button class="variant-btn ${s===selectedVariant?.size?'active':''}" data-type="size" data-val="${s}" onclick="selectSize('${s}')">${s}</button>`).join('')}
+          </div>
+          <span class="size-guide" onclick="showNotif('Size guide: S=36, M=38, L=40, XL=42, XXL=44','')">📏 Size Guide</span>
+        </div>` : ''}
+
+        ${colors.length ? `
+        <div class="pd-opt">
+          <div class="pd-opt-label">Color: <strong id="color-label">${selectedVariant?.color||colors[0]}</strong></div>
+          <div class="pd-variants">
+            ${colors.map(c=>`<button class="color-swatch ${c===selectedVariant?.color?'active':''}" data-type="color" data-val="${c}" style="background:${COLOR_MAP[c]||'#888'}" title="${c}" onclick="selectColor('${c}')"></button>`).join('')}
+          </div>
+        </div>` : ''}
+
+        <div class="pd-opt">
+          <div class="pd-opt-label">Quantity</div>
+          <div class="pd-qty">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span id="qty-val">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="pd-actions">
+          <button class="btn-primary pd-add" onclick="addCurrentToCart()">🛒 Add to Cart</button>
+          <button class="btn-ghost" onclick="openCart()">View Cart</button>
+        </div>
+
+        <div class="pd-perks">
+          <span>✓ Free delivery above ₹999</span>
+          <span>✓ Easy 30-day returns</span>
+          <span>✓ Voice command supported</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FULL DESCRIPTION -->
+    <div class="pd-full-desc">
+      <h2>Product Details</h2>
+      <p>${p.desc}</p>
+      ${p.tags?.length ? `<div class="pd-tags">${p.tags.map(t=>`<span class="pd-tag">${t}</span>`).join('')}</div>` : ''}
+    </div>
+
+    <!-- VARIANTS TABLE -->
+    ${p.variants?.length ? `
+    <div class="pd-variants-table">
+      <h2>All Variants & Pricing</h2>
+      <table>
+        <thead><tr><th>Size</th><th>Color</th><th>Price</th><th>MRP</th><th>Stock</th></tr></thead>
+        <tbody>
+          ${p.variants.map(v=>`
+            <tr class="${v===selectedVariant?'active-row':''}" onclick="selectSize('${v.size}');selectColor('${v.color}')">
+              <td>${v.size||'—'}</td>
+              <td><span class="color-dot" style="background:${COLOR_MAP[v.color]||'#888'}"></span> ${v.color||'—'}</td>
+              <td><strong>₹${v.price.toLocaleString()}</strong></td>
+              <td style="text-decoration:line-through;color:#888">${v.oprice>v.price?'₹'+v.oprice.toLocaleString():'—'}</td>
+              <td class="${v.stock>10?'green':v.stock>0?'orange':'red'}">${v.stock>10?'In Stock':v.stock>0?v.stock+' left':'Out'}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>` : ''}
+
+    <!-- RECOMMENDATIONS -->
+    <div class="recs-section" id="recs-section">
+      <h2>You May Also Like</h2>
+      <div class="recs-grid" id="recs-grid"><div class="loading-pulse"></div></div>
+    </div>
+  `;
+
+  updatePriceDisplay();
+
+  // Load recommendations
+  API.getProducts({ cat: p.catSlug }).then(same => {
+    const others = same.filter(x => x.id !== p.id).slice(0, 6);
+    document.getElementById('recs-grid').innerHTML = others.length
+      ? others.map(r => {
+          const rMin = Math.min(...(r.variants||[]).map(v=>v.price));
+          return `<div class="rec-card" onclick="navigate('product.html?id=${r.id}')">
+            <div class="rec-img">${r.emoji}</div>
+            <div class="rec-info">
+              <div class="rec-name">${r.name}</div>
+              <div class="rec-price">₹${rMin.toLocaleString()}</div>
+              <div class="rec-why">Same category</div>
+            </div>
+          </div>`;
+        }).join('')
+      : '<p style="color:#888;padding:20px">No recommendations found</p>';
+  });
+
+  // Update prefs
+  API.getProduct(pid); // already loaded
+  updatePrefs({ category: p.catSlug });
+
+}).catch(() => {
+  document.getElementById('product-page').innerHTML = '<div style="text-align:center;padding:80px;color:#888"><h2>Could not load product</h2><p>Make sure the server is running on port 3001</p></div>';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — VoiceShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body class="admin-body">
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <div class="admin-logo" onclick="navigate('../index.html')">🎙 VoiceShop</div>
+    <nav class="admin-nav">
+      <button class="anav active" onclick="switchTab('dashboard',this)">📊 Dashboard</button>
+      <button class="anav" onclick="switchTab('orders',this)">📦 Orders</button>
+      <button class="anav" onclick="switchTab('products',this)">🏷️ Products</button>
+      <button class="anav" onclick="switchTab('categories',this)">🗂️ Categories</button>
+    </nav>
+    <div style="margin-top:auto">
+      <!-- Voice status in sidebar -->
+      <div class="sidebar-voice" id="sidebar-voice">
+        <div class="sv-dot" id="sv-dot"></div>
+        <div>
+          <div class="sv-label">Voice Control</div>
+          <div class="sv-txt" id="sv-txt">Listening…</div>
+        </div>
+      </div>
+      <button class="admin-back-btn" onclick="navigate('../index.html')">← Back to Shop</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="admin-section active" id="tab-dashboard">
+      <div class="asec-hdr"><h1>Dashboard</h1><p>Overview of your store</p></div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="admin-card">
+        <h2>Recent Orders</h2>
+        <div class="atbl-wrap" id="recent-orders"></div>
+      </div>
+    </div>
+
+    <!-- ── ORDERS ── -->
+    <div class="admin-section" id="tab-orders">
+      <div class="asec-hdr">
+        <h1>Orders</h1>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:13px;color:var(--text3)">Say "mark order [ID] as shipped"</span>
+          <button class="btn-ghost" style="padding:8px 16px;font-size:13px" onclick="refreshOrders()">🔄 Refresh</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <div class="atbl-wrap" id="orders-tbl"></div>
+      </div>
+    </div>
+
+    <!-- ── PRODUCTS ── -->
+    <div class="admin-section" id="tab-products">
+      <div class="asec-hdr">
+        <h1>Products</h1>
+        <div class="atabs">
+          <button class="atab active" onclick="switchPTab('list',this)">All Products</button>
+          <button class="atab" onclick="switchPTab('add',this)">+ Add Product</button>
+        </div>
+      </div>
+      <div id="prod-list-panel">
+        <div class="admin-card">
+          <div class="atbl-wrap" id="products-tbl"></div>
+        </div>
+      </div>
+      <div id="prod-add-panel" style="display:none">
+        <div class="admin-card">
+          <h2>Add New Product</h2>
+          <div class="admin-form">
+            <div class="form-row">
+              <div class="form-group"><label>Product Name *</label><input class="form-input" id="ap-name" placeholder="e.g. Classic Polo Tee"></div>
+              <div class="form-group"><label>Emoji *</label><input class="form-input" id="ap-emoji" placeholder="👕" style="font-size:20px;text-align:center;max-width:80px"></div>
+            </div>
+            <div class="form-group"><label>Category *</label><select class="form-input" id="ap-cat"></select></div>
+            <div class="form-group"><label>Description *</label><textarea class="form-input" id="ap-desc" rows="3" placeholder="Full product description…"></textarea></div>
+            <div class="form-group"><label>Tags (comma-separated)</label><input class="form-input" id="ap-tags" placeholder="black,casual,cotton,summer"></div>
+            <div class="form-group"><label>Rating</label><input class="form-input" id="ap-rating" type="number" min="1" max="5" step="0.1" placeholder="4.5" style="max-width:120px"></div>
+            <div class="form-group">
+              <label>Variants (one per line: Size | Color | Price | MRP | Stock)</label>
+              <textarea class="form-input" id="ap-variants" rows="5"
+                placeholder="M | Black | 499 | 699 | 20&#10;L | Black | 499 | 699 | 15&#10;M | White | 499 | 699 | 18"></textarea>
+              <small style="color:var(--text3)">Format: Size | Color | Price | Original Price | Stock</small>
+            </div>
+            <button class="btn-primary" onclick="addProduct()">Add Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CATEGORIES ── -->
+    <div class="admin-section" id="tab-categories">
+      <div class="asec-hdr">
+        <h1>Categories</h1>
+        <div class="atabs">
+          <button class="atab active" onclick="switchCTab('list',this)">All Categories</button>
+          <button class="atab" onclick="switchCTab('add',this)">+ Add Category</button>
+        </div>
+      </div>
+      <div id="cat-list-panel">
+        <div class="admin-card">
+          <div class="atbl-wrap" id="cats-tbl"></div>
+        </div>
+      </div>
+      <div id="cat-add-panel" style="display:none">
+        <div class="admin-card">
+          <h2>Add New Category</h2>
+          <div class="admin-form">
+            <div class="form-row">
+              <div class="form-group"><label>Category Name *</label><input class="form-input" id="ac-name" placeholder="e.g. Sports"></div>
+              <div class="form-group"><label>Emoji *</label><input class="form-input" id="ac-emoji" placeholder="⚽" style="font-size:20px;text-align:center;max-width:80px"></div>
+            </div>
+            <div class="form-group"><label>Description *</label><input class="form-input" id="ac-desc" placeholder="Short description"></div>
+            <div class="form-group"><label>Accent Color</label><input class="form-input" id="ac-color" type="color" value="#c8502a" style="height:42px;cursor:pointer;max-width:80px"></div>
+            <button class="btn-primary" onclick="addCategory()">Add Category</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<div class="notif" id="notif"></div>
+
+<!-- VOICE BAR (admin has its own minimal one) -->
+<div class="vbar" id="vbar" style="max-width:460px">
+  <button class="vbtn" id="vbtn" onclick="toggleListening()">
+    <span id="vbtn-icon">🎤</span>
+    <div class="vwaves" id="vwaves"><s></s><s></s><s></s><s></s><s></s></div>
+  </button>
+  <div class="vinfo">
+    <div class="vstatus" id="vstatus">Listening for your command…</div>
+    <div class="vtxt" id="vtxt"></div>
+  </div>
+  <div class="vresp" id="vresp"></div>
+  <button class="vcmds-btn" id="vcmds-btn" onclick="toggleCmds()">💬</button>
+</div>
+<div class="vcmds" id="vcmds">
+  <button onclick="sim('Show all orders')">📦 All orders</button>
+  <button onclick="sim('Show pending orders')">⏳ Pending</button>
+  <button onclick="sim('Show dashboard')">📊 Dashboard</button>
+  <button onclick="sim('Show products')">🏷️ Products</button>
+  <button onclick="sim('Add new product')">➕ Add product</button>
+  <button onclick="sim('Go to shop')">🛍️ Shop</button>
+</div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script src="../assets/js/voice.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+const STATUS_COLORS = { pending:'status-pending', shipped:'status-shipped', delivered:'status-delivered', cancelled:'status-cancelled' };
+
+// ── TAB SWITCHING ──────────────────────────────────────────────────────────────
+function switchTab(tab, btn) {
+  document.querySelectorAll('.admin-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.anav').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  btn.classList.add('active');
+  if (tab==='dashboard')  renderDashboard();
+  if (tab==='orders')     renderOrders();
+  if (tab==='products')   renderProducts();
+  if (tab==='categories') renderCategories();
+}
+
+// ── DASHBOARD ────────────────────────────────────────────────────────────────
+async function renderDashboard() {
+  try {
+    const stats = await API.getStats();
+    document.getElementById('stats-grid').innerHTML = `
+      <div class="stat-card"><div class="stat-label">Total Orders</div><div class="stat-value">${stats.totalOrders}</div></div>
+      <div class="stat-card"><div class="stat-label">Revenue</div><div class="stat-value green">₹${stats.totalRevenue.toLocaleString()}</div></div>
+      <div class="stat-card"><div class="stat-label">Products</div><div class="stat-value">${stats.totalProducts}</div></div>
+      <div class="stat-card"><div class="stat-label">Categories</div><div class="stat-value">${stats.totalCategories}</div></div>
+      <div class="stat-card"><div class="stat-label">Pending</div><div class="stat-value red">${stats.pending}</div></div>
+      <div class="stat-card"><div class="stat-label">Delivered</div><div class="stat-value green">${stats.delivered}</div></div>
+    `;
+    const orders = await API.getOrders();
+    document.getElementById('recent-orders').innerHTML = ordersHTML(orders.slice(0,5));
+  } catch(e) {
+    document.getElementById('stats-grid').innerHTML = '<p style="color:var(--red);padding:20px">⚠ Cannot connect to server. Make sure backend is running: <code>node backend/server.js</code></p>';
+  }
+}
+
+// ── ORDERS ────────────────────────────────────────────────────────────────────
+function ordersHTML(orders) {
+  if (!orders.length) return '<p style="padding:20px;color:var(--text3)">No orders yet.</p>';
+  return `<table class="admin-table">
+    <thead><tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Date</th><th>Status</th><th>Update</th></tr></thead>
+    <tbody>${orders.map(o=>`
+      <tr>
+        <td><code>${o.id}</code></td>
+        <td><strong>${o.customer}</strong><br><small style="color:var(--text3)">${o.email||''}</small></td>
+        <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${o.items}">${o.items}</td>
+        <td><strong>₹${(o.total||0).toLocaleString()}</strong></td>
+        <td>${o.payment||'—'}</td>
+        <td>${o.createdAt ? new Date(o.createdAt).toLocaleDateString() : '—'}</td>
+        <td><span class="status-badge ${STATUS_COLORS[o.status]||''}">${o.status}</span></td>
+        <td>
+          <select class="status-select" onchange="updateStatus('${o.id}',this.value)">
+            ${['pending','shipped','delivered','cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+          </select>
+        </td>
+      </tr>`).join('')}
+    </tbody>
+  </table>`;
+}
+
+async function renderOrders() {
+  document.getElementById('orders-tbl').innerHTML = '<div class="loading-pulse"></div>';
+  const orders = await API.getOrders().catch(()=>[]);
+  document.getElementById('orders-tbl').innerHTML = ordersHTML(orders);
+}
+
+async function refreshOrders() { await renderOrders(); showNotif('✅ Orders refreshed','success'); }
+
+async function updateStatus(id, status) {
+  try {
+    await API.updateOrder(id, { status });
+    showNotif('✅ Order ' + id + ' → ' + status, 'success');
+    speak('Order ' + id + ' status updated to ' + status);
+    renderOrders();
+  } catch(e) { showNotif('❌ Update failed','error'); }
+}
+
+// ── PRODUCTS ─────────────────────────────────────────────────────────────────
+async function renderProducts() {
+  document.getElementById('products-tbl').innerHTML = '<div class="loading-pulse"></div>';
+
+  // populate category select
+  const cats = await API.getCategories().catch(()=>[]);
+  const sel = document.getElementById('ap-cat');
+  if (sel) sel.innerHTML = '<option value="">Select category</option>' + cats.map(c=>`<option value="${c.slug}">${c.emoji} ${c.name}</option>`).join('');
+
+  const prods = await API.getProducts().catch(()=>[]);
+  document.getElementById('products-tbl').innerHTML = `
+    <table class="admin-table">
+      <thead><tr><th>Icon</th><th>Name</th><th>Category</th><th>Variants</th><th>Price Range</th><th>Rating</th><th>Action</th></tr></thead>
+      <tbody>${prods.map(p=>{
+        const prices = (p.variants||[]).map(v=>v.price);
+        const minP = prices.length ? Math.min(...prices) : 0;
+        const maxP = prices.length ? Math.max(...prices) : 0;
+        return `<tr>
+          <td style="font-size:24px;text-align:center">${p.emoji}</td>
+          <td><strong>${p.name}</strong><br><small style="color:var(--text3)">${(p.desc||'').substring(0,50)}…</small></td>
+          <td>${p.catSlug}</td>
+          <td>${(p.variants||[]).length} variants</td>
+          <td><strong>₹${minP.toLocaleString()}${maxP>minP?' – ₹'+maxP.toLocaleString():''}</strong></td>
+          <td>⭐ ${p.rating}</td>
+          <td><button class="delete-btn" onclick="deleteProduct(${p.id})">🗑</button></td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+}
+
+async function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  await API.deleteProduct(id).catch(()=>{});
+  showNotif('🗑 Product deleted','error');
+  renderProducts();
+}
+
+async function addProduct() {
+  const name    = document.getElementById('ap-name').value.trim();
+  const emoji   = document.getElementById('ap-emoji').value.trim() || '📦';
+  const catSlug = document.getElementById('ap-cat').value;
+  const desc    = document.getElementById('ap-desc').value.trim();
+  const tagsRaw = document.getElementById('ap-tags').value;
+  const rating  = parseFloat(document.getElementById('ap-rating').value) || 4.0;
+  const varRaw  = document.getElementById('ap-variants').value.trim();
+
+  if (!name||!catSlug||!desc) { showNotif('⚠️ Fill all required fields','error'); return; }
+
+  const tags = tagsRaw.split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);
+
+  const variants = varRaw.split('\n').filter(Boolean).map(line => {
+    const parts = line.split('|').map(s=>s.trim());
+    return {
+      size:   parts[0] || '',
+      color:  parts[1] || '',
+      price:  parseInt(parts[2]) || 0,
+      oprice: parseInt(parts[3]) || 0,
+      stock:  parseInt(parts[4]) || 0
+    };
+  }).filter(v => v.price > 0);
+
+  if (!variants.length) { showNotif('⚠️ Add at least one variant','error'); return; }
+
+  try {
+    await API.createProduct({ name, emoji, catSlug, desc, tags, rating, variants });
+    showNotif('✅ "'+name+'" added!','success');
+    speak(name + ' has been added to the product catalogue.');
+    ['ap-name','ap-emoji','ap-desc','ap-tags','ap-variants'].forEach(id=>{ document.getElementById(id).value=''; });
+    switchPTab('list', document.querySelector('#tab-products .atab'));
+    renderProducts();
+  } catch(e) { showNotif('❌ Could not add product','error'); }
+}
+
+function switchPTab(tab, btn) {
+  document.querySelectorAll('#tab-products .atab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('prod-list-panel').style.display = tab==='list'?'block':'none';
+  document.getElementById('prod-add-panel').style.display  = tab==='add'?'block':'none';
+  if (tab==='list') renderProducts();
+}
+
+// ── CATEGORIES ───────────────────────────────────────────────────────────────
+async function renderCategories() {
+  document.getElementById('cats-tbl').innerHTML = '<div class="loading-pulse"></div>';
+  const cats = await API.getCategories().catch(()=>[]);
+  document.getElementById('cats-tbl').innerHTML = `
+    <table class="admin-table">
+      <thead><tr><th>Icon</th><th>Name</th><th>Description</th><th>Color</th><th>Products</th><th>Action</th></tr></thead>
+      <tbody>${cats.map(c=>`<tr>
+        <td style="font-size:24px;text-align:center">${c.emoji}</td>
+        <td><strong>${c.name}</strong></td>
+        <td>${c.desc}</td>
+        <td><span style="display:inline-block;width:24px;height:24px;border-radius:6px;background:${c.color};border:1px solid #ddd;vertical-align:middle"></span></td>
+        <td>${c.productCount||0}</td>
+        <td><button class="delete-btn" onclick="deleteCategory(${c.id})">🗑</button></td>
+      </tr>`).join('')}</tbody>
+    </table>`;
+}
+
+async function deleteCategory(id) {
+  if (!confirm('Delete this category?')) return;
+  await API.deleteCategory(id).catch(()=>{});
+  showNotif('🗑 Category deleted','error');
+  renderCategories();
+}
+
+async function addCategory() {
+  const name  = document.getElementById('ac-name').value.trim();
+  const emoji = document.getElementById('ac-emoji').value.trim() || '📦';
+  const desc  = document.getElementById('ac-desc').value.trim();
+  const color = document.getElementById('ac-color').value || '#888';
+  if (!name||!desc) { showNotif('⚠️ Fill name and description','error'); return; }
+  try {
+    await API.createCategory({ name, emoji, desc, color });
+    showNotif('✅ "'+name+'" category added!','success');
+    speak(name + ' category has been created.');
+    ['ac-name','ac-emoji','ac-desc'].forEach(id=>{ document.getElementById(id).value=''; });
+    switchCTab('list', document.querySelector('#tab-categories .atab'));
+    renderCategories();
+  } catch(e) { showNotif('❌ Could not add category','error'); }
+}
+
+function switchCTab(tab, btn) {
+  document.querySelectorAll('#tab-categories .atab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('cat-list-panel').style.display = tab==='list'?'block':'none';
+  document.getElementById('cat-add-panel').style.display  = tab==='add'?'block':'none';
+  if (tab==='list') renderCategories();
+}
+
+// ── VOICE COMMAND HANDLING FOR ADMIN ─────────────────────────────────────────
+// Override executeCommand for admin-specific actions
+window._adminVoiceOverride = function(cmd, text) {
+  const t = text.toLowerCase();
+
+  // Update sidebar voice status
+  document.getElementById('sv-txt').textContent = text;
+
+  // Order status by voice: "mark order ORD-123456 as shipped"
+  const statusMatch = t.match(/(?:mark|update|change|set)\s+order\s+(ord-\d+)\s+(?:as|to)\s+(pending|shipped|delivered|cancelled)/i);
+  if (statusMatch) {
+    const orderId = statusMatch[1].toUpperCase();
+    const status  = statusMatch[2].toLowerCase();
+    updateStatus(orderId, status);
+    return true;
+  }
+
+  // Show orders by status: "show pending orders"
+  const filterMatch = t.match(/show\s+(pending|shipped|delivered|cancelled)\s+orders?/i);
+  if (filterMatch) {
+    const status = filterMatch[1].toLowerCase();
+    const btn = document.querySelector('.anav:nth-child(2)');
+    switchTab('orders', btn);
+    setTimeout(async () => {
+      const orders = await API.getOrders().catch(()=>[]);
+      const filtered = orders.filter(o => o.status === status);
+      document.getElementById('orders-tbl').innerHTML = ordersHTML(filtered);
+      speak('Showing ' + filtered.length + ' ' + status + ' orders.');
+    }, 300);
+    return true;
+  }
+
+  // "show all orders"
+  if (t.match(/show\s+(?:all\s+)?orders?/)) {
+    const btn = document.querySelector('.anav:nth-child(2)');
+    switchTab('orders', btn);
+    return true;
+  }
+
+  // "show dashboard"
+  if (t.match(/\b(dashboard|overview|home)\b/)) {
+    const btn = document.querySelector('.anav:nth-child(1)');
+    switchTab('dashboard', btn);
+    return true;
+  }
+
+  // "show products"
+  if (t.match(/show\s+(all\s+)?products?/)) {
+    const btn = document.querySelector('.anav:nth-child(3)');
+    switchTab('products', btn);
+    return true;
+  }
+
+  // "add new product"
+  if (t.match(/add\s+(?:new\s+)?product/)) {
+    const btn = document.querySelector('.anav:nth-child(3)');
+    switchTab('products', btn);
+    setTimeout(() => switchPTab('add', document.querySelector('#tab-products .atab:last-child')), 300);
+    return true;
+  }
+
+  // "go to shop"
+  if (t.match(/\b(shop|store|home|go back)\b/)) {
+    navigate('../index.html');
+    return true;
+  }
+
+  return false;
+};
+
+// Init
+renderDashboard();
+</script>
+</body>
+</html>

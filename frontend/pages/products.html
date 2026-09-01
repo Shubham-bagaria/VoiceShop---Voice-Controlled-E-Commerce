@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Products — VoiceShop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-inner">
+    <div class="logo" onclick="navigate('../index.html')">🎙 Voice<em>Shop</em></div>
+    <nav class="nav">
+      <a href="../index.html" class="nav-link">Home</a>
+      <a href="products.html" class="nav-link active">Products</a>
+      <a href="admin.html" class="nav-link">Admin</a>
+    </nav>
+    <button class="cart-btn" onclick="openCart()">🛒 <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+
+<div class="page-hdr" id="page-hdr">
+  <button class="back-btn" onclick="navigate('../index.html')">← Back</button>
+  <div><h1 id="page-title">All Products</h1><p id="page-sub">Loading…</p></div>
+</div>
+
+<div class="filter-bar">
+  <div class="filter-scroll" id="filter-pills">
+    <button class="fpill active" onclick="filterCat('',this)">All</button>
+  </div>
+</div>
+
+<main class="products-main">
+  <div class="products-grid" id="products-grid">
+    <div class="loading-pulse"></div>
+  </div>
+</main>
+
+<div class="vbar" id="vbar">
+  <button class="vbtn" id="vbtn" onclick="toggleListening()">
+    <span id="vbtn-icon">🎤</span>
+    <div class="vwaves" id="vwaves"><s></s><s></s><s></s><s></s><s></s></div>
+  </button>
+  <div class="vinfo">
+    <div class="vstatus" id="vstatus">Listening for your command…</div>
+    <div class="vtxt" id="vtxt"></div>
+  </div>
+  <div class="vresp" id="vresp"></div>
+  <button class="vcmds-btn" id="vcmds-btn" onclick="toggleCmds()">💬</button>
+</div>
+<div class="vcmds" id="vcmds">
+  <button onclick="sim('Show me black shirts under 500')">🔍 Black shirts ₹500</button>
+  <button onclick="sim('Add the first product to cart')">➕ Add first to cart</button>
+  <button onclick="sim('What do you recommend')">✨ Recommend</button>
+  <button onclick="sim('Open my cart')">🛒 Cart</button>
+  <button onclick="sim('Show me electronics')">📱 Electronics</button>
+  <button onclick="sim('Go home')">🏠 Home</button>
+</div>
+
+<div class="cart-overlay" id="cart-overlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-hdr"><h3>Your Cart</h3><button onclick="closeCart()">✕</button></div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-ftr" id="cart-ftr" style="display:none">
+    <div class="cart-total-row"><span>Total</span><span id="cart-total">₹0</span></div>
+    <button class="btn-primary fw" onclick="goCheckout()">Checkout →</button>
+  </div>
+</div>
+<div class="notif" id="notif"></div>
+
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script src="../assets/js/voice.js"></script>
+<script src="../assets/js/app.js"></script>
+<script>
+let allProducts = [];
+let currentCat = '';
+const params = new URLSearchParams(window.location.search);
+
+// Load filter pills
+API.getCategories().then(cats => {
+  const bar = document.getElementById('filter-pills');
+  cats.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'fpill';
+    btn.textContent = c.emoji + ' ' + c.name;
+    btn.onclick = function(){ filterCat(c.slug, this); };
+    bar.appendChild(btn);
+  });
+});
+
+// Load products
+function loadProducts(catSlug, extra) {
+  currentCat = catSlug || '';
+  const grid = document.getElementById('products-grid');
+  grid.innerHTML = '<div class="loading-pulse"></div>';
+
+  const q = {};
+  if (catSlug) q.cat = catSlug;
+  if (extra?.color) q.color = extra.color;
+  if (extra?.max)   q.max   = extra.max;
+  if (extra?.q)     q.q     = extra.q;
+
+  API.getProducts(q).then(prods => {
+    allProducts = prods;
+    document.getElementById('page-sub').textContent = prods.length + ' products available';
+    if (!prods.length) {
+      grid.innerHTML = '<div class="no-results"><p>No products found</p></div>';
+      return;
+    }
+    grid.innerHTML = prods.map((p,i) => {
+      const minPrice = Math.min(...(p.variants||[]).map(v=>v.price));
+      const maxPrice = Math.max(...(p.variants||[]).map(v=>v.price));
+      const oprice   = Math.max(...(p.variants||[]).map(v=>v.oprice||0));
+      const discount = oprice > minPrice ? Math.round((1-minPrice/oprice)*100) : 0;
+      const colors   = [...new Set((p.variants||[]).map(v=>v.color).filter(Boolean))];
+      return `
+        <div class="product-card" onclick="navigate('product.html?id=${p.id}')" style="animation-delay:${i*0.04}s">
+          <div class="product-img">
+            ${discount ? `<span class="product-badge">${discount}% OFF</span>` : ''}
+            <span class="product-emoji">${p.emoji}</span>
+          </div>
+          <div class="product-body">
+            <span class="product-cat">${p.catSlug?.toUpperCase()}</span>
+            <h3 class="product-name">${p.name}</h3>
+            <div class="product-price-row">
+              <span class="product-price">₹${minPrice.toLocaleString()}${maxPrice>minPrice?' – ₹'+maxPrice.toLocaleString():''}</span>
+              ${oprice > minPrice ? `<span class="product-oprice">₹${oprice.toLocaleString()}</span>` : ''}
+            </div>
+            <div class="product-colors">
+              ${colors.slice(0,5).map(c=>`<span class="color-dot" style="background:${COLOR_MAP[c]||'#888'}" title="${c}"></span>`).join('')}
+              ${colors.length > 5 ? `<span style="font-size:11px;color:#888">+${colors.length-5}</span>` : ''}
+            </div>
+            <div class="product-rating">${'★'.repeat(Math.round(p.rating))}${'☆'.repeat(5-Math.round(p.rating))} <span>${p.rating}</span></div>
+          </div>
+          <button class="product-add-btn" onclick="event.stopPropagation();quickAdd(${p.id})">+</button>
+        </div>`;
+    }).join('');
+  });
+}
+
+function filterCat(slug, btn) {
+  document.querySelectorAll('.fpill').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const titleEl = document.getElementById('page-title');
+  titleEl.textContent = slug ? slug.charAt(0).toUpperCase()+slug.slice(1) : 'All Products';
+  loadProducts(slug);
+}
+
+async function quickAdd(id) {
+  const p = await API.getProduct(id);
+  if (!p) return;
+  const v = p.variants?.[0] || {};
+  addToCart({ ...p, selectedSize: v.size||null, selectedColor: v.color||null, price: v.price||p.price, qty:1 });
+}
+
+// Init
+const initCat = params.get('cat') || '';
+if (initCat) {
+  document.getElementById('page-title').textContent = initCat.charAt(0).toUpperCase()+initCat.slice(1);
+  // Activate pill after pills load
+  setTimeout(() => {
+    const pills = document.querySelectorAll('.fpill');
+    pills.forEach(p => { if (p.textContent.toLowerCase().includes(initCat)) { document.querySelectorAll('.fpill').forEach(b=>b.classList.remove('active')); p.classList.add('active'); }});
+  }, 500);
+}
+
+const extra = {};
+if (params.get('color')) extra.color = params.get('color');
+if (params.get('max'))   extra.max   = params.get('max');
+if (params.get('q'))     extra.q     = params.get('q');
+
+loadProducts(initCat, extra);
+</script>
+</body>
+</html>

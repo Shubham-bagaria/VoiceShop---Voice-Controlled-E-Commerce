@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "slug": "clothing",
+    "name": "Clothing",
+    "emoji": "👕",
+    "desc": "Apparel for every style",
+    "color": "#c8502a"
+  },
+  {
+    "id": 2,
+    "slug": "electronics",
+    "name": "Electronics",
+    "emoji": "📱",
+    "desc": "Gadgets & smart tech",
+    "color": "#2a6c9f"
+  },
+  {
+    "id": 3,
+    "slug": "beverages",
+    "name": "Beverages",
+    "emoji": "🧃",
+    "desc": "Drinks & refreshments",
+    "color": "#e8a020"
+  },
+  {
+    "id": 4,
+    "slug": "grocery",
+    "name": "Grocery",
+    "emoji": "🛒",
+    "desc": "Daily kitchen essentials",
+    "color": "#2a8c4f"
+  },
+  {
+    "id": 5,
+    "slug": "footwear",
+    "name": "Footwear",
+    "emoji": "👟",
+    "desc": "Shoes, sandals & more",
+    "color": "#7c3ac8"
+  },
+  {
+    "id": 6,
+    "slug": "accessories",
+    "name": "Accessories",
+    "emoji": "🕶️",
+    "desc": "Fashion extras & add-ons",
+    "color": "#af2a6c"
+  }
+]
